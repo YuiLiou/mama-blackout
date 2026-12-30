@@ -1,0 +1,9 @@
+{
+  "name": "mama-blackout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "三分鐘停電：拿手電筒找線索的像素推理小遊戲",
+  "scripts": {
+    "start": "node tools/serve.js"
+  }
+}

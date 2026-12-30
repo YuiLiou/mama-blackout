@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1320">
+<meta name="robots" content="noindex">
+<meta name="description" content="19:55，民宿停電三分鐘。拿起手電筒，找出是誰趁黑藏了線索。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="馬馬娛樂公司">
+<meta property="og:title" content="三分鐘停電｜馬馬娛樂公司">
+<meta property="og:description" content="19:55，民宿停電三分鐘。拿起手電筒，找出是誰趁黑藏了線索。">
+<meta property="og:url" content="https://yuiliou.github.io/mama-blackout/">
+<meta property="og:image" content="https://yuiliou.github.io/mama-blackout/images/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<title>三分鐘停電｜馬馬娛樂公司</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="停電中的民宿"></canvas>
+
+<div id="hud" hidden>
+  <div id="time" role="timer">3:00</div>
+  <div id="slots" aria-label="線索"></div>
+  <button id="memoBtn" type="button">筆記</button>
+  <button id="snd" type="button">聲音開</button>
+</div>
+<button id="exit" type="button" aria-label="關閉遊戲" hidden>✕</button>
+<div id="coins" role="img" hidden><canvas class="px" width="16" height="16"></canvas><b></b></div>
+<div id="cost" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="askText" hidden><p id="askText"></p><div class="row" style="margin:12px 0 0"><button class="go" id="yes" type="button">復電指認</button><button class="alt" id="no" type="button">再找一下</button></div></div>
+<div id="memo" role="dialog" aria-modal="true" aria-labelledby="memoTitle" hidden><h2 id="memoTitle">筆記</h2><div class="facts"></div><div class="says"></div><p class="none"></p><p class="none" id="memoRule">只有藏線索的人會說謊：可能給假證詞，也可能裝作沒看到。</p><div class="row" style="margin:8px 0 0"><button class="go" id="memoClose" type="button">繼續調查</button></div></div>
+<div id="crew" role="dialog" aria-modal="true" aria-labelledby="crewTitle" hidden><h2 id="crewTitle">要載誰遊湖？</h2><p class="none">聊過的人才肯上船。</p><div class="cast" id="crewList"></div><div class="row" style="margin:8px 0 0"><button class="go" id="solo" type="button">自己划</button><button class="alt" id="duel" type="button">跟 LuLu 賽船</button><button class="alt" id="noBoat" type="button">先不上船</button></div></div>
+<div id="bub" aria-live="polite" hidden><b></b><span></span></div>
+<div id="stick" class="idle" hidden><b></b></div>
+<button id="act" type="button" hidden>調查</button>
+<button id="talk" type="button" hidden><img class="px" alt=""><canvas class="px" width="16" height="16"></canvas><span><b></b><p aria-live="polite"></p></span></button>
+
+<div class="scr" id="title"><div>
+  <section>
+  <h1>三分鐘停電</h1>
+  <p class="lead">19:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
+  <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>聊天花 3 秒，只有藏線索的人會說謊</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
+  </section>
+  <section>
+  <h2>選角色</h2>
+  <p class="keys" style="margin:0 0 12px">每個人的能力不同，每局藏線索的人也不同</p>
+  <div class="cast" id="pick"></div>
+  <div class="dock"><p id="perk"></p><button class="go" id="start" type="button" disabled>載入中</button></div>
+  </section>
+  <footer>
+  <p class="keys" id="keys"></p>
+  <p class="keys" id="seen"></p>
+  <div class="row"><button class="alt" id="seeParty" type="button" hidden>看煙火大合照</button><a class="alt" id="home" style="display:inline-grid;place-items:center" href="https://yuiliou.github.io/">看其他作品</a></div>
+  </footer>
+</div></div>
+
+<div class="scr" id="accuse" hidden><div>
+  <h2>燈亮了。是誰藏了線索？</h2>
+  <p class="lead" id="found"></p>
+  <div class="facts"></div><div class="says"></div><p class="none"></p>
+  <div class="cast" id="who"></div>
+  <div class="dock"><p id="look" aria-live="polite">點一個人，看清楚外型</p><button class="go" id="point" type="button" disabled>指認</button></div>
+</div></div>
+
+<div class="scr" id="report" hidden><div>
+  <section><h2 id="verdict"></h2>
+  <p class="lead" id="confess"></p></section>
+  <div id="paper"></div>
+  <section><div class="row"><button class="go" id="again" type="button">再玩一次</button><button class="alt" id="share" type="button">分享結果</button><button class="alt" id="party2" type="button" hidden>看煙火大合照</button></div>
+  <textarea id="copyBox" readonly rows="3" aria-label="分享文字" hidden></textarea>
+  <p class="keys" id="saveTip"></p></section>
+</div></div>
+
+<div class="scr" id="party" hidden><div style="max-width:960px">
+  <h2>2027，新年快樂！</h2>
+  <p class="lead">十一人到齊，煙火開始。</p>
+  <canvas class="px" id="fw" width="360" height="220" aria-label="十一人在湖邊看煙火的像素大合照"></canvas>
+  <div class="row"><button class="go" id="back" type="button">回到開頭</button></div>
+</div></div>
+
+<script src="js/game.js"></script>
+<script src="unstick.js" data-taps="play" defer></script>
+</body>
+</html>
